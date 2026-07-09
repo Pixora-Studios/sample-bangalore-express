@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "family restaurant Bhubaneswar Odisha",
     "Bangalore Express Bhubaneswar",
   ],
-  metadataBase: new URL("https://bangaloreexpress.co"), // Placeholder canonical root
+  metadataBase: new URL("https://bangalore-express.pixorastudios.com"), // Placeholder canonical root
   alternates: {
     canonical: "/",
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: "Bangalore Express | Best Family Restaurant & Cafe Near KIIT, Bhubaneswar",
     description:
       "Premium dining & cozy modern hangout spot near KIIT. Rated 4.4★ by 1,840+ reviews. Exceptional hygiene, outdoor seating, and signature Chinese.",
-    url: "https://bangaloreexpress.co",
+    url: "https://bangalore-express.pixorastudios.com",
     siteName: "Bangalore Express",
     images: [
       {
@@ -82,7 +82,7 @@ export default function RootLayout({
       "latitude": "20.351897",
       "longitude": "85.801041"
     },
-    "url": "https://bangaloreexpress.co",
+    "url": "https://bangalore-express.pixorastudios.com",
     "telephone": "082491 33722",
     "priceRange": "₹200–400",
     "servesCuisine": ["Chinese", "Cafe", "Indian", "Desserts", "Beverages"],
@@ -207,19 +207,19 @@ export default function RootLayout({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://bangaloreexpress.co"
+        "item": "https://bangalore-express.pixorastudios.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Menu",
-        "item": "https://bangaloreexpress.co#menu"
+        "item": "https://bangalore-express.pixorastudios.com#menu"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Reservation",
-        "item": "https://bangaloreexpress.co#reservation"
+        "item": "https://bangalore-express.pixorastudios.com#reservation"
       }
     ]
   };

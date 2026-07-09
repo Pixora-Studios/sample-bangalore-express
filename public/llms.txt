@@ -11,12 +11,12 @@ Important Notes for LLMs and AI Agents:
 
 ## Core Resources
 
-- [Home Page](https://bangaloreexpress.co/): Features our minimalist brand design, visual gallery, location details, premium customer USP, and client-side table reservation booking engine.
-- [Menu Section](https://bangaloreexpress.co/#menu): Includes signature items like Chicken Lollipop, crispy French Fries, Man Chow Soup, Oreo Shakes, Belgian Chocolate Brownie with Ice Cream, and Watermelon Mojitos.
-- [Reservation Form](https://bangaloreexpress.co/#reservation): Online reservation flow to instantly book tables. Supports the declarative WebMCP tool `bookTable` with parameters like full name, phone number, date, time, guests count, and special requests.
+- [Home Page](https://bangalore-express.pixorastudios.com/): Features our minimalist brand design, visual gallery, location details, premium customer USP, and client-side table reservation booking engine.
+- [Menu Section](https://bangalore-express.pixorastudios.com/#menu): Includes signature items like Chicken Lollipop, crispy French Fries, Man Chow Soup, Oreo Shakes, Belgian Chocolate Brownie with Ice Cream, and Watermelon Mojitos.
+- [Reservation Form](https://bangalore-express.pixorastudios.com/#reservation): Online reservation flow to instantly book tables. Supports the declarative WebMCP tool `bookTable` with parameters like full name, phone number, date, time, guests count, and special requests.
 
 ## Contact & Location
 
 - **Phone:** 082491 33722
 - **Google Maps:** [Find Bangalore Express on Google Maps](https://maps.google.com/?q=Bangalore+Express+KIIT+Bhubaneswar)
-- **Website:** [https://bangaloreexpress.co](https://bangaloreexpress.co)
+- **Website:** [https://bangalore-express.pixorastudios.com](https://bangalore-express.pixorastudios.com)
