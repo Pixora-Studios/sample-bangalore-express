@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://bangaloreexpress.co";
+  const baseUrl = "https://bangalore-express.pixorastudios.com";
 
   return [
     {
