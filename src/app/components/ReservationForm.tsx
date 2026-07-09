@@ -28,24 +28,46 @@ export default function ReservationForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.phone || !formData.date || !formData.time) {
-      alert("Please fill in all required fields.");
+      const errorMessage = "Please fill in all required fields.";
+      const nativeEvent = e.nativeEvent as SubmitEvent;
+      if (nativeEvent.agentInvoked && nativeEvent.respondWith) {
+        nativeEvent.respondWith(Promise.resolve({ success: false, message: errorMessage }));
+      } else {
+        alert(errorMessage);
+      }
       return;
     }
 
     setIsSubmitting(true);
 
-    // Simulate backend response
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const bookingPromise = (async () => {
+      // Simulate backend response
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      return {
+        success: true,
+        message: `Successfully booked a table for ${formData.guests} guests under ${formData.name} on ${formData.date} at ${formData.time}.`,
+      };
+    })();
 
-    setIsSubmitting(false);
-    setIsSuccess(true);
+    const nativeEvent = e.nativeEvent as SubmitEvent;
+    if (nativeEvent.agentInvoked && nativeEvent.respondWith) {
+      nativeEvent.respondWith(bookingPromise);
+    }
 
-    // Trigger confetti celebrating reservation
-    confetti({
-      particleCount: 80,
-      spread: 60,
-      origin: { y: 0.7 }
-    });
+    try {
+      await bookingPromise;
+      setIsSubmitting(false);
+      setIsSuccess(true);
+
+      // Trigger confetti celebrating reservation
+      confetti({
+        particleCount: 80,
+        spread: 60,
+        origin: { y: 0.7 }
+      });
+    } catch {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -99,6 +121,9 @@ export default function ReservationForm() {
                 exit={{ opacity: 0 }}
                 onSubmit={handleSubmit}
                 className="space-y-6"
+                toolname="bookTable"
+                tooldescription="Allows AI agents and users to instantly reserve a table online at Bangalore Express restaurant."
+                toolautosubmit="true"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Name */}
@@ -114,7 +139,8 @@ export default function ReservationForm() {
                       placeholder="e.g. Rahul Sharma"
                       value={formData.name}
                       onChange={handleChange}
-                      className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-sm transition-all"
+                      toolparamdescription="The full name of the person making the table reservation."
+                      className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-sm transition-all"
                     />
                   </div>
 
@@ -131,7 +157,8 @@ export default function ReservationForm() {
                       placeholder="e.g. 082491 33722"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-sm transition-all"
+                      toolparamdescription="A valid phone number to send instant confirmation text and updates."
+                      className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-sm transition-all"
                     />
                   </div>
                 </div>
@@ -150,7 +177,8 @@ export default function ReservationForm() {
                       required
                       value={formData.date}
                       onChange={handleChange}
-                      className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-xs sm:text-sm transition-all"
+                      toolparamdescription="The date of the table booking."
+                      className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-xs sm:text-sm transition-all"
                     />
                   </div>
 
@@ -167,7 +195,8 @@ export default function ReservationForm() {
                       required
                       value={formData.time}
                       onChange={handleChange}
-                      className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-xs sm:text-sm transition-all"
+                      toolparamdescription="The preferred dining time (hours and minutes)."
+                      className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-xs sm:text-sm transition-all"
                     />
                   </div>
 
@@ -182,7 +211,8 @@ export default function ReservationForm() {
                       name="guests"
                       value={formData.guests}
                       onChange={handleChange}
-                      className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-sm transition-all"
+                      toolparamdescription="Total number of guests, which can be 1, 2, 3, 4, 5, 6, 7, 8, or 9+."
+                      className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-sm transition-all"
                     >
                       {[1, 2, 3, 4, 5, 6, 7, 8, "9+"].map((num) => (
                         <option key={num} value={num}>
@@ -206,7 +236,8 @@ export default function ReservationForm() {
                     placeholder="e.g. Birthday celebration, request breezy outdoor terrace seating"
                     value={formData.request}
                     onChange={handleChange}
-                    className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-sm transition-all resize-none"
+                    toolparamdescription="Any custom special requests or preferences, such as birthday celebration or outdoor terrace seating."
+                    className="w-full bg-brand-light dark:bg-brand-charcoal text-brand-dark text-brand-dark dark:text-brand-light px-4 py-3 border border-brand-dark/10 dark:border-white/10 rounded-none focus:outline-none focus:border-brand-gold text-sm transition-all resize-none"
                   />
                 </div>
 

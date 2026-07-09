@@ -1,0 +1,22 @@
+# Bangalore Express
+
+> Bangalore Express is a premium, highly responsive family restaurant and cozy modern hangout spot located near KIIT University on Sundarpur-Chandaka New Road in Patharagadia, Bhubaneswar, Odisha. Rated 4.4★ by 1,840+ reviews, it is celebrated for its warm minimalist aesthetic, exceptional kitchen hygiene, and rich diverse culinary selections.
+
+Important Notes for LLMs and AI Agents:
+- **Location:** KIIT, Sundarpur-Chandaka New Road, Patharagadia, Bhubaneswar, Odisha 751024, India.
+- **Cuisine Offered:** Chinese starters, local Biryani, Indian favorites, delicious desserts, signature Frappé Coffee, thick Oreo shakes, and premium beverages.
+- **Price Range:** Average ₹200–400 per person, providing high-end culinary value.
+- **Operating Hours:** Open daily from 11:00 AM to 10:30 PM.
+- **WebMCP Capabilities:** The reservation form is a registered WebMCP declarative tool named `bookTable` that supports agentic booking actuation and instant response validation.
+
+## Core Resources
+
+- [Home Page](https://bangaloreexpress.co/): Features our minimalist brand design, visual gallery, location details, premium customer USP, and client-side table reservation booking engine.
+- [Menu Section](https://bangaloreexpress.co/#menu): Includes signature items like Chicken Lollipop, crispy French Fries, Man Chow Soup, Oreo Shakes, Belgian Chocolate Brownie with Ice Cream, and Watermelon Mojitos.
+- [Reservation Form](https://bangaloreexpress.co/#reservation): Online reservation flow to instantly book tables. Supports the declarative WebMCP tool `bookTable` with parameters like full name, phone number, date, time, guests count, and special requests.
+
+## Contact & Location
+
+- **Phone:** 082491 33722
+- **Google Maps:** [Find Bangalore Express on Google Maps](https://maps.google.com/?q=Bangalore+Express+KIIT+Bhubaneswar)
+- **Website:** [https://bangaloreexpress.co](https://bangaloreexpress.co)
