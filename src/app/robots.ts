@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/private/",
     },
-    sitemap: "https://bangaloreexpress.co/sitemap.xml",
+    sitemap: "https://bangalore-express.pixorastudios.com/sitemap.xml",
   };
 }
